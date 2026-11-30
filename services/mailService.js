@@ -2,7 +2,7 @@ import Brevo from "@getbrevo/brevo";
 
 export async function send2FACode(env, email, code) {
   const apiKey = env.BREVO_API_KEY;
-  const sender = env.EMAIL_USER;
+  const sender = env.EMAIL_USER_BREVO;
 
   if (!apiKey || !sender) {
     throw new Error("BREVO_API_KEY ou EMAIL_USER ausente no ambiente do Worker");
