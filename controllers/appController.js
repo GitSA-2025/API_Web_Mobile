@@ -34,7 +34,7 @@ async function cadastrarAPP(c) {
 
     if (error) throw error;
 
-    await send2FACode(email, codigo2FA);
+    await send2FACode(c.env, email, codigo2FA);
 
     return c.json(
       {
