@@ -21,6 +21,8 @@ export async function cadastrar(c) {
     const codigo2FA = generate2FACode();
     const cpfHash = await encrypt(cpf);
 
+    const verifPlaca = placa && placa.trim() !== "" ? placa.trim() : "Não se aplica.";
+
     const { data, error } = await supabase
       .from("userweb")
       .insert([
@@ -31,7 +33,7 @@ export async function cadastrar(c) {
           phone: telefone,
           user_password: senhaHash,
           type_user: tipo || "visitante",
-          plate: placa,
+          plate: verifPlaca,
           code2fa: codigo2FA,
         },
       ])
