@@ -40,7 +40,7 @@ export async function cadastrar(c) {
 
     if (error) throw error;
 
-    await send2FACode(email, codigo2FA);
+    await send2FACode(c.env, email, codigo2FA);
     return c.json({
       message: "Usuário cadastrado! Verifique o código enviado por e-mail.",
       user: data,
